@@ -30,7 +30,7 @@ class HumanTurnDetection:
     self._dtsc_torque_nm = 1.0 
     
     # [新增] 安全接管角度鎖：當角度大於此值時，即使秒數倒數完畢也拒絕恢復自動駕駛
-    self._resume_angle_lock_deg = 60.0 
+    self._resume_angle_lock_deg = 40.0 
 
     self._state: HTDState = HTDState.INACTIVE
     self._state_change_time = 0.0

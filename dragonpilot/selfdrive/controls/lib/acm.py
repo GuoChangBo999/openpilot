@@ -47,7 +47,7 @@ SOFT_HOLD_EXCEPTION_LEAD_KPH = 10.0    # 例外情況：若前車速度極慢(�
 
 # --- Soft Stop (柔和煞停) 設定 ---
 SOFT_STOP_SPEED_MAX = 5.0              # 車速低於此值 (5 m/s = 18 km/h) 時，啟用柔和煞停邏輯
-SOFT_STOP_MAX_DECEL = -1.35            # 柔和煞停時，將最大煞車力道限制於此數值 (m/s²)，避免頓挫
+SOFT_STOP_MAX_DECEL = -1.25            # 柔和煞停時，將最大煞車力道限制於此數值 (m/s²)，避免頓挫
 SOFT_STOP_RANGE_CRITICAL = 0.50        # 距離極度逼近的危險比例值 (低於 50% 安全距離則取消防護)
 
 

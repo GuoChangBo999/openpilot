@@ -126,6 +126,18 @@ class TogglesLayout(Widget):
       for key in ['RecordAudio']:
           self._toggle_defs.pop(key, None)
 
+    # 在这里加你要隐藏的项
+    HIDDEN_KEYS = [
+    "DisableLogging",
+    "RecordAudio",
+    "RecordFront",
+    "AlwaysOnDM",
+    "DisengageOnAccelerator"
+  # 想藏哪个就加哪个
+    ]
+    for key in HIDDEN_KEYS:
+      self._toggle_defs.pop(key, None)
+
     for param, (title, desc, icon, needs_restart) in self._toggle_defs.items():
       toggle = toggle_item(
         title,

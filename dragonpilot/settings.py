@@ -122,34 +122,6 @@ SETTINGS = [
         "description": lambda: tr("Block lane change assist when the system detects the road edge.<br>NOTE: This will show 'Car Detected in Blindspot' warning."),
       },
       {
-        "key": "dp_htd_enabled",
-        "type": "toggle_item",
-        "title": lambda: tr("Enable Human Turn Detection"),
-        "description": lambda: tr("Unavailable during cruise control.Automatically pause steering when the driver applies large manual steering input, then smoothly resume."),
-        # 移除了 default: True，現在預設為關閉 (False)
-        "on_change": [{
-          "target": "dp_htd_turn_angle_threshold",
-          "action": "set_enabled",
-          "condition": "value"
-        }]
-      },
-      {
-        "key": "dp_htd_turn_angle_threshold",
-        "type": "spin_button_item",
-        "title": lambda: tr("Trigger angle"),
-        "description": lambda: tr("Driver steering angle that triggers HTD (degrees)."),
-        "default": 90,
-        "min_val": 60,
-        "max_val": 120,
-        "step": 5,
-        "suffix": lambda: tr(" °"),
-        "initially_enabled_by": {
-          "param": "dp_htd_enabled",
-          "condition": "value == True",
-          "default": False # 這裡也對應設為 False，確保一開始是灰的
-        }
-      },
-      {
         "key": "dp_lat_offset_cm",
         "type": "spin_button_item",
         "title": lambda: tr("Position Offset"),

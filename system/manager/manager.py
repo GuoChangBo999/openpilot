@@ -85,6 +85,9 @@ def manager_init() -> None:
   params.put_bool("IsReleaseBranch", build_metadata.release_channel)
   params.put("HardwareSerial", serial)
   params.put("LanguageSetting", "zh-CHS")
+  # ========== 核心新增：设置 IsMetric 为开启（True/1） ==========
+  params.put_bool("IsMetric", True)  # True = 开启（1），False = 关闭（0）
+# ========== 新增结束 ==========
 
   # set dongle id
   reg_res = register(show_spinner=True)

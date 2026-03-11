@@ -521,13 +521,12 @@ msgstr "良好"
 #: selfdrive/ui/layouts/settings/device.py:298
 #, python-format
 msgid "Go Offroad"
-msgstr "进入离线"
+msgstr "进入设置模式"
 
 #: selfdrive/ui/layouts/settings/device.py:298
 #, python-format
 msgid "Go Onroad"
-msgstr "进入驾驶"
-
+msgstr "退出设置模式
 #: selfdrive/ui/widgets/pairing_dialog.py:117
 #, python-format
 msgid "Go to https://connect.comma.ai on your phone"
@@ -636,7 +635,7 @@ msgstr "在线"
 #: selfdrive/ui/layouts/settings/device.py:65
 #, python-format
 msgid "On/Off Road"
-msgstr "驾驶/离线"
+msgstr "设置模式"
 
 #: selfdrive/ui/widgets/setup.py:20
 #, python-format
@@ -822,7 +821,7 @@ msgstr "查看 openpilot 的规则、功能与限制"
 #: selfdrive/ui/layouts/settings/device.py:44
 #, python-format
 msgid "SELECT"
-msgstr "选择"
+msgstr "手动选择"
 
 #: selfdrive/ui/layouts/settings/developer.py:59
 #, python-format
@@ -964,7 +963,7 @@ msgstr "仅在车辆熄火时下载更新。"
 #: selfdrive/ui/widgets/prime.py:33
 #, python-format
 msgid "Upgrade Now"
-msgstr "立即升级"
+msgstr "欢迎使用DP定制版"
 
 #: selfdrive/ui/layouts/settings/toggles.py:34
 msgid ""
@@ -975,7 +974,7 @@ msgstr "上传驾驶员摄像头的数据，帮助改进驾驶员监控算法。
 #: selfdrive/ui/layouts/settings/toggles.py:93
 #, python-format
 msgid "Use Metric System"
-msgstr "使用公制"
+msgstr "使用KM/小时单位"
 
 #: selfdrive/ui/layouts/settings/toggles.py:20
 msgid ""
@@ -1079,7 +1078,7 @@ msgstr "摄像头启动中"
 #: selfdrive/ui/layouts/settings/software.py:19
 #, python-format
 msgid "checking..."
-msgstr "检查中..."
+msgstr "正在检查更新"
 
 #: selfdrive/ui/widgets/prime.py:63
 #, python-format

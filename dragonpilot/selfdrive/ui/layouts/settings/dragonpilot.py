@@ -50,8 +50,8 @@ class DragonpilotLayout(Widget):
 
     for i, section in enumerate(settings_data):
       if self._check_condition(section.get("condition")):
-        formatted_title = f"### {section['title']} ###"
-        self._toggles[f"title_{i}"] = simple_item(title=formatted_title)
+        #formatted_title = f"### {section['title']} ###"
+        #self._toggles[f"title_{i}"] = simple_item(title=formatted_title)
         for setting in section.get("settings", []):
           if self._check_condition(setting.get("condition")) and self._check_brands(setting.get("brands")):
             self._create_item(setting)

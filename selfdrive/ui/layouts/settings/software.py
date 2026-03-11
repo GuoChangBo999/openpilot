@@ -115,7 +115,7 @@ class SoftwareLayout(Widget):
         self._download_btn.action_item.set_value(tr("failed to check for update"))
         self._download_btn.action_item.set_text(tr("CHECK"))
       elif fetch_available:
-        self._download_btn.action_item.set_value(tr("update available"))
+        self._download_btn.action_item.set_value(tr("有更新"))
         self._download_btn.action_item.set_text(tr("DOWNLOAD"))
       else:
         last_update = ui_state.params.get("LastUpdateTime")

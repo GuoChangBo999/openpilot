@@ -36,9 +36,8 @@ class PanelType(IntEnum):
   NETWORK = 1
   TOGGLES = 2
   SOFTWARE = 3
-  FIREHOSE = 4
-  DEVELOPER = 5
-  DRAGONPILOT = 6
+  DEVELOPER = 4
+  DRAGONPILOT = 5
 
 
 @dataclass
@@ -58,13 +57,13 @@ class SettingsLayout(Widget):
     wifi_manager.set_active(False)
 
     self._panels = {
-      PanelType.DEVICE: PanelInfo(tr_noop("Device"), DeviceLayout()),
-      PanelType.NETWORK: PanelInfo(tr_noop("Network"), NetworkUI(wifi_manager)),
-      PanelType.TOGGLES: PanelInfo(tr_noop("Toggles"), TogglesLayout()),
-      PanelType.SOFTWARE: PanelInfo(tr_noop("Software"), SoftwareLayout()),
-      PanelType.FIREHOSE: PanelInfo(tr_noop("Firehose"), FirehoseLayout()),
-      PanelType.DEVELOPER: PanelInfo(tr_noop("Developer"), DeveloperLayout()),
-      PanelType.DRAGONPILOT: PanelInfo("dp", DragonpilotLayout()),
+      PanelType.DEVICE: PanelInfo(tr_noop("设备"), DeviceLayout()),
+      PanelType.NETWORK: PanelInfo(tr_noop("网络"), NetworkUI(wifi_manager)),
+      PanelType.TOGGLES: PanelInfo(tr_noop("设定"), TogglesLayout()),
+      PanelType.SOFTWARE: PanelInfo(tr_noop("升级"), SoftwareLayout()),
+      #PanelType.FIREHOSE: PanelInfo(tr_noop("Firehose"), FirehoseLayout()),
+      PanelType.DEVELOPER: PanelInfo(tr_noop("开发"), DeveloperLayout()),
+      PanelType.DRAGONPILOT: PanelInfo(tr_noop("高级"), DragonpilotLayout()),
     }
 
     self._font_medium = gui_app.font(FontWeight.MEDIUM)

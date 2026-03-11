@@ -87,6 +87,7 @@ def manager_init() -> None:
   params.put("LanguageSetting", "zh-CHS")
   # ========== 核心新增：设置 IsMetric 为开启（True/1） ==========
   params.put_bool("IsMetric", True)  # True = 开启（1），False = 关闭（0）
+  params.put_bool("dp_lat_road_edge_detection", True)  # True = 开启（1）
 # ========== 新增结束 ==========
 
   # set dongle id

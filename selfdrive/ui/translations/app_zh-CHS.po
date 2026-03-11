@@ -1154,7 +1154,7 @@ msgstr "现在"
 #: selfdrive/ui/layouts/settings/developer.py:77
 #, python-format
 msgid "openpilot Longitudinal Control (Alpha)"
-msgstr "openpilot 纵向控制（Alpha）"
+msgstr "openpilot控制油门刹车（测试）"
 
 #: selfdrive/ui/onroad/alert_renderer.py:51
 #, python-format

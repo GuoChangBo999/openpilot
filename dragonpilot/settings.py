@@ -180,19 +180,6 @@ SETTINGS = [
     "title": "UI",
     "condition": "not MICI",
     "settings": [
-      {
-        "key": "dp_ui_lead",
-        "type": "text_spin_button_item",
-        "title": lambda: tr("Display Lead Stats"),
-        "description": lambda: tr("Display the statistics of lead car and/or radar tracking points.<br>Lead: Lead stats only<br>Radar: Radar tracking point stats only<br>All: Lead and Radar stats<br>NOTE: Radar option only works on certain vehicle models."),
-        "default": 0,
-        "options": [
-          lambda: tr("Off"),
-          lambda: tr("Lead"),
-          lambda: tr("Radar"),
-          lambda: tr("All"),
-        ],
-      },
     ],
   },
   {
@@ -211,12 +198,6 @@ SETTINGS = [
         "title": lambda: tr("Enable Beep (Warning)"),
         "description": lambda: tr("Use Buzzer for audiable alerts."),
         "condition": "LITE",
-      },
-      {
-        "key": "dp_lon_ext_radar",
-        "type": "toggle_item",
-        "title": lambda: tr("Use External Radar"),
-        "description": lambda: tr("See https://github.com/eFiniLan/openpilot-ext-radar-addon for more information."),
       },
       {
         "key": "dp_dev_audible_alert_mode",
@@ -242,18 +223,6 @@ SETTINGS = [
         "type": "toggle_item",
         "title": lambda: tr("dashy HUD"),
         "description": lambda: tr("dashy - dragonpilot's all-in-one system hub for you.<br><br>Visit http://<device_ip>:5088 to access.<br><br>Enable this to use Tesla HUD."),
-      },
-      {
-        "key": "dp_dev_delay_loggerd",
-        "type": "spin_button_item",
-        "title": lambda: tr("Delay Starting Loggerd for:"),
-        "description": lambda: tr("Delays the startup of loggerd and its related processes when the device goes on-road.<br>This prevents the initial moments of a drive from being recorded, protecting location privacy at the start of a trip."),
-        "default": 0,
-        "min_val": 0,
-        "max_val": 300,
-        "step": 5,
-        "suffix": lambda: tr("sec"),
-        "special_value_text": lambda: tr("Off"),
       },
     ],
   },

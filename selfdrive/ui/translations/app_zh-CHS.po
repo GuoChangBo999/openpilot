@@ -39,12 +39,12 @@ msgstr "--"
 #: selfdrive/ui/widgets/prime.py:47
 #, python-format
 msgid "1 year of drive storage"
-msgstr "1 年行车数据存储"
+msgstr "打灯变道"
 
 #: selfdrive/ui/widgets/prime.py:47
 #, python-format
 msgid "24/7 LTE connectivity"
-msgstr "全天候 LTE 连接"
+msgstr "车道居中"
 
 #: selfdrive/ui/layouts/sidebar.py:47
 msgid "2G"
@@ -166,7 +166,7 @@ msgstr "返回"
 #: selfdrive/ui/widgets/prime.py:38
 #, python-format
 msgid "Become a comma prime member at connect.comma.ai"
-msgstr "前往 connect.comma.ai 成为 comma prime 会员"
+msgstr "这不是自动驾驶，请注意安全"
 
 #: selfdrive/ui/widgets/pairing_dialog.py:119
 #, python-format
@@ -448,7 +448,7 @@ msgstr "正在忘记..."
 #: selfdrive/ui/widgets/setup.py:44
 #, python-format
 msgid "Finish Setup"
-msgstr "完成设置"
+msgstr "更多信息"
 
 #: selfdrive/ui/layouts/settings/settings.py:65
 msgid "Firehose"
@@ -659,7 +659,7 @@ msgstr "预览"
 #: selfdrive/ui/widgets/prime.py:44
 #, python-format
 msgid "PRIME FEATURES:"
-msgstr "PRIME 功能："
+msgstr "主要功能："
 
 #: selfdrive/ui/layouts/settings/device.py:55
 #, python-format
@@ -669,7 +669,7 @@ msgstr "配对设备"
 #: selfdrive/ui/widgets/setup.py:19
 #, python-format
 msgid "Pair device"
-msgstr "配对设备"
+msgstr "一路平安"
 
 #: selfdrive/ui/widgets/pairing_dialog.py:92
 #, python-format
@@ -683,7 +683,7 @@ msgid ""
 "Pair your device with comma connect (connect.comma.ai) and claim your comma "
 "prime offer."
 msgstr ""
-"将设备与 comma connect (connect.comma.ai) 配对，并领取您的 comma prime 优惠。"
+"请访问网站mr-one.cn"
 
 #: selfdrive/ui/widgets/setup.py:91
 #, python-format
@@ -786,12 +786,12 @@ msgstr "从容"
 #: selfdrive/ui/widgets/prime.py:47
 #, python-format
 msgid "Remote access"
-msgstr "远程访问"
+msgstr "自动巡航"
 
 #: selfdrive/ui/widgets/prime.py:47
 #, python-format
 msgid "Remote snapshots"
-msgstr "远程抓图"
+msgstr "跟车起步"
 
 #: selfdrive/ui/widgets/ssh_key.py:123
 #, python-format

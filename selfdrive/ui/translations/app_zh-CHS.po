@@ -526,7 +526,7 @@ msgstr "进入设置模式"
 #: selfdrive/ui/layouts/settings/device.py:298
 #, python-format
 msgid "Go Onroad"
-msgstr "退出设置模式
+msgstr "退出设置模式"
 #: selfdrive/ui/widgets/pairing_dialog.py:117
 #, python-format
 msgid "Go to https://connect.comma.ai on your phone"

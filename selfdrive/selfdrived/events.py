@@ -240,7 +240,7 @@ def startup_master_alert(CP: car.CarParams, CS: car.CarState, sm: messaging.SubM
   if "REPLAY" in os.environ:
     branch = "replay"
 
-  return StartupAlert("請注意路況，安全駕駛", branch, alert_status=AlertStatus.userPrompt)
+  return StartupAlert("请注意路况，安全驾驶", branch, alert_status=AlertStatus.userPrompt)
 
 def below_engage_speed_alert(CP: car.CarParams, CS: car.CarState, sm: messaging.SubMaster, metric: bool, soft_disable_time: int, personality) -> Alert:
   return NoEntryAlert(f"請保持 {get_display_speed(CP.minEnableSpeed, metric)} 以上行駛以啟用輔助駕駛")

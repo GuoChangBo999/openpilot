@@ -16,8 +16,8 @@ from openpilot.selfdrive.modeld.constants import ModelConstants
 class Config:
     # --- 速度定義 ---
     # [修改] 加入遲滯區間：超過 70km/h 開啟高速抑制，降至 65km/h 以下才解除
-    HIGHWAY_SPEED_ON  = 70.0
-    HIGHWAY_SPEED_OFF = 65.0
+    HIGHWAY_SPEED_ON  = 90.0
+    HIGHWAY_SPEED_OFF = 85.0
 
     # --- 靈敏度曲線 (KPH) ---
     SENSITIVITY_BP   = [0.,  50., 80., 110.]
@@ -53,11 +53,11 @@ class SmoothKalmanFilter:
     # 標準卡爾曼更新
     self.P = self.P + self.Q
     K = self.P / (self.P + self.R)
-    
+
     # 混合平滑因子 (固定為優化後的 0.85 效果)
     smoothing_factor = 0.85
     effective_K = K * (1.0 - smoothing_factor) + smoothing_factor * 0.1
-    
+
     self.x = self.x + effective_K * (measurement - self.x)
     self.P = (1 - effective_K) * self.P
 
@@ -106,10 +106,10 @@ class AEM:
         self._mode_manager = ModeTransitionManager()
         self._slow_down_filter = SmoothKalmanFilter()
         self._urgency = 0.0
-        
+
         # 高急迫度計數器 (Debounce Counter)
         self._high_urgency_counter = 0
-        
+
         # [新增] 紀錄目前是否處於高速抑制狀態
         self._highway_suppression_active = False
 
@@ -131,9 +131,9 @@ class AEM:
 
         # 2. 決策與模式切換
         TRIGGER_THRESHOLD = 0.45
-        
+
         # 設定連續確認幀數 (5幀約等於 0.25秒)
-        CONFIRMATION_FRAMES = 5 
+        CONFIRMATION_FRAMES = 5
 
         if self._urgency > TRIGGER_THRESHOLD:
             self._high_urgency_counter += 1
@@ -171,7 +171,7 @@ class AEM:
         # --- 紅燈/減速計算 ---
         # 計算距離缺口比例
         shortage_ratio = (expected_distance - model_end_dist) / max(1.0, expected_distance)
-        
+
         # 指數曲線放大急迫度
         raw_urgency = np.clip((shortage_ratio ** 1.5) * 2.5, 0.0, 1.2)
 

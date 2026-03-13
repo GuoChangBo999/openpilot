@@ -15,9 +15,9 @@ LongPersonality = log.LongitudinalPersonality
 # Follow distance profiles mapped to LongPersonality
 # 對應的時速斷點 (km/h):       [ 0,    10,   20,   30,   40,   50,   70,   90,  110,  130,  150 ]
 FOLLOW_PROFILES = {
-  LongPersonality.relaxed:    [0.6, 0.85, 1.0, 1.0, 1.0, 1.0, 1.1, 1.25, 1.35, 1.35, 1.45],
-  LongPersonality.standard:   [0.6, 0.85, 1.0, 1.0, 1.0, 1.0, 1.1, 1.25, 1.35, 1.35, 1.45],
-  LongPersonality.aggressive: [0.6, 0.85, 1.0, 1.0, 1.0, 1.0, 1.1, 1.25, 1.35, 1.35, 1.45],
+  LongPersonality.relaxed:    [0.5, 0.7, 0.85, 0.95, 1.05, 1.15, 1.30, 1.45, 1.55, 1.60, 1.65],
+  LongPersonality.standard:   [0.5, 0.7, 0.85, 0.95, 1.05, 1.15, 1.30, 1.45, 1.55, 1.60, 1.65],
+  LongPersonality.aggressive: [0.5, 0.7, 0.85, 0.95, 1.05, 1.15, 1.30, 1.45, 1.55, 1.60, 1.65],
 }
 
 # 將上述指定的 km/h 斷點轉換為系統使用的 m/s

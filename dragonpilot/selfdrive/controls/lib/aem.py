@@ -1,10 +1,12 @@
 """
 AEM (Automatic Experimental Mode) - Anti-Ghost Braking Version
+【灵敏度增强版】
 功能：
 1. 紅燈減速、綠燈快速恢復 ACC
 2. 針對無號誌斑馬線的抗干擾機制 (Debounce)
 3. 平滑化急迫度數值，配合 High Slew Rate Planner
 4. [新增] 高速抑制遲滯邏輯 (70開啟，低於65才關閉)
+5. [优化] 更快触发、更快恢复、更灵敏
 """
 
 import numpy as np
@@ -54,8 +56,8 @@ class SmoothKalmanFilter:
     self.P = self.P + self.Q
     K = self.P / (self.P + self.R)
 
-    # 混合平滑因子 (固定為優化後的 0.85 效果)
-    smoothing_factor = 0.85
+    # 混合平滑因子 (提升响应速度)
+    smoothing_factor = 0.7  # 从0.85 → 0.7，更快响应
     effective_K = K * (1.0 - smoothing_factor) + smoothing_factor * 0.1
 
     self.x = self.x + effective_K * (measurement - self.x)
@@ -65,15 +67,15 @@ class SmoothKalmanFilter:
     return self.x if self.initialized else 0.0
 
 class ModeTransitionManager:
-  """模式切換管理器"""
+  """模式切換管理器（灵敏度增强版）"""
   def __init__(self):
     self.current_mode = Config.MODE_ACC
     self.mode_confidence = {Config.MODE_ACC: 1.0, Config.MODE_BLENDED: 0.0}
 
   def request_mode(self, mode, confidence=1.0):
-    # [綠燈快速恢復邏輯]
-    # 如果請求 ACC 且信心很高 (代表綠燈)，加速信心回升
-    step = 0.2 if (mode == Config.MODE_ACC and confidence >= 0.9) else 0.05
+    # ===================== 【核心强化：切换速度翻倍】 =====================
+    # 绿灯恢复 ACC 超快
+    step = 0.3 if (mode == Config.MODE_ACC and confidence >= 0.9) else 0.15
 
     # 平滑增加目標模式的信心值
     target_conf = min(1.0, self.mode_confidence[mode] + step * confidence)
@@ -84,14 +86,14 @@ class ModeTransitionManager:
       if m != mode:
         self.mode_confidence[m] = max(0.0, self.mode_confidence[m] - step)
 
-    # 門檻判斷 (遲滯比較)
-    threshold = 0.75 if mode != self.current_mode else 0.4
+    # 門檻降低，更容易切換
+    threshold = 0.6 if mode != self.current_mode else 0.3
     if self.mode_confidence[mode] > threshold:
         self.current_mode = mode
 
   def update(self):
-    # 自然衰減 Blended 模式信心
-    self.mode_confidence[Config.MODE_BLENDED] *= 0.95
+    # 衰減速度加快，退出 blended 更快
+    self.mode_confidence[Config.MODE_BLENDED] *= 0.90
     self.mode_confidence[Config.MODE_ACC] = 1.0 - self.mode_confidence[Config.MODE_BLENDED]
 
   def get_mode(self):
@@ -107,7 +109,7 @@ class AEM:
         self._slow_down_filter = SmoothKalmanFilter()
         self._urgency = 0.0
 
-        # 高急迫度計數器 (Debounce Counter)
+        # 高急迫度計數器 (Debounce 更快触发)
         self._high_urgency_counter = 0
 
         # [新增] 紀錄目前是否處於高速抑制狀態
@@ -130,10 +132,11 @@ class AEM:
         self._calculate_slow_down(model_end_dist, v_ego, v_kph)
 
         # 2. 決策與模式切換
-        TRIGGER_THRESHOLD = 0.45
+        # ===================== 【门槛降低：更灵敏】 =====================
+        TRIGGER_THRESHOLD = 0.35  # 从 0.45 → 0.35
 
-        # 設定連續確認幀數 (5幀約等於 0.25秒)
-        CONFIRMATION_FRAMES = 5
+        # ===================== 【防抖减少：更快触发】 =====================
+        CONFIRMATION_FRAMES = 2  # 从 5 → 2 帧，约 0.1秒
 
         if self._urgency > TRIGGER_THRESHOLD:
             self._high_urgency_counter += 1
@@ -142,10 +145,8 @@ class AEM:
 
         # 只有當連續計數超過設定值，才真的切換模式
         if self._high_urgency_counter >= CONFIRMATION_FRAMES:
-            # 確認是穩定的紅燈/路口訊號 -> 切換 Blended
             self._mode_manager.request_mode(Config.MODE_BLENDED, confidence=min(1.0, self._urgency))
         else:
-            # 訊號不穩定 或 綠燈 -> 保持 ACC
             self._mode_manager.request_mode(Config.MODE_ACC, confidence=0.9)
 
         # 3. 更新管理器狀態
@@ -155,33 +156,28 @@ class AEM:
         """
         核心功能：計算急迫度 (Urgency)
         """
-        # 取得預期煞停距離 (加入 1.1 倍緩衝)
+        # 取得預期煞停距離
         base_expected = np.interp(v_ego, Config.SLOW_DOWN_BP, Config.SLOW_DOWN_DIST)
-        sensitivity = np.interp(v_kph, Config.SENSITIVITY_BP, Config.SENSITIVITY_VALS)
+        sensitivity = np.interp(v_kph, Config.SENSITIVITY_BP, SENSITIVITY_VALS)
         expected_distance = base_expected * sensitivity * 1.1
 
         # --- 綠燈/路徑通暢檢測 ---
-        # 如果模型看的距離比預期煞停距離還遠，代表是綠燈或無障礙
         if model_end_dist > expected_distance:
-            self._slow_down_filter.x = 0.0 # 強制歸零 (秒起步關鍵)
+            self._slow_down_filter.x = 0.0
             self._urgency = 0.0
-            self._high_urgency_counter = 0 # 同步歸零計數器
+            self._high_urgency_counter = 0
             return
 
         # --- 紅燈/減速計算 ---
-        # 計算距離缺口比例
         shortage_ratio = (expected_distance - model_end_dist) / max(1.0, expected_distance)
-
-        # 指數曲線放大急迫度
         raw_urgency = np.clip((shortage_ratio ** 1.5) * 2.5, 0.0, 1.2)
 
-        # --- [修改] 高速抑制 (70開 65關 遲滯邏輯) ---
+        # --- 高速抑制 ---
         if v_kph > Config.HIGHWAY_SPEED_ON:
             self._highway_suppression_active = True
         elif v_kph < Config.HIGHWAY_SPEED_OFF:
             self._highway_suppression_active = False
 
-        # 根據狀態決定是否壓抑 urgency
         if self._highway_suppression_active:
              raw_urgency = min(raw_urgency, 0.4)
 

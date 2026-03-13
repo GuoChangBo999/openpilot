@@ -1,32 +1,32 @@
 {
   "Offroad_TemperatureTooHigh": {
-    "text": "Device temperature too high. System cooling down before starting. Current internal component temperature: %1",
+    "text": "设备温度过高。系统正在降温，稍后启动。当前内部组件温度：%1",
     "severity": 0
   },
   "Offroad_ConnectivityNeededPrompt": {
-    "text": "Immediately connect to the internet to check for updates. If you do not connect to the internet, openpilot won't engage in %1",
+    "text": "请立即连接互联网以检查更新。若未联网，%1 天后 openpilot 将无法启动",
     "severity": 0,
     "_comment": "Set extra field to number of days"
   },
   "Offroad_ConnectivityNeeded": {
-    "text": "Connect to internet to check for updates. openpilot won't automatically start until it connects to internet to check for updates.",
+    "text": "请连接互联网以检查更新。在联网检查更新前，openpilot 不会自动启动。",
     "severity": 1
   },
   "Offroad_UpdateFailed": {
-    "text": "Unable to download updates\n%1",
+    "text": "无法下载更新\n%1",
     "severity": 1,
     "_comment": "Set extra field to the failed reason."
   },
   "Offroad_IsTakingSnapshot": {
-    "text": "Taking camera snapshots. System won't start until finished.",
+    "text": "正在拍摄相机快照。完成前系统不会启动。",
     "severity": 0
   },
   "Offroad_NeosUpdate": {
-    "text": "An update to your device's operating system is downloading in the background. You will be prompted to update when it's ready to install.",
+    "text": "设备操作系统更新正在后台下载。准备好安装时会提示你进行更新。",
     "severity": 0
   },
   "Offroad_UnregisteredHardware": {
-    "text": "Failed to register with comma.ai backend. It will not connect or upload to comma.ai servers, and receives no support from comma.ai. If this is a device purchased at comma.ai/shop, open a ticket at https://comma.ai/support.",
+    "text": "设备注册 comma.ai 云端失败。将无法连接或上传数据至 comma.ai 服务器，且无法获得官方技术支持。如果是在 comma.ai/shop 购买的设备，请前往 https://comma.ai/support 提交工单。",
     "severity": 1
   },
   "Offroad_CarUnrecognized": {
@@ -34,15 +34,15 @@
     "severity": 0
   },
   "Offroad_Recalibration": {
-    "text": "openpilot detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield.",
+    "text": "openpilot 检测到设备安装位置发生变化。请确保设备完全卡入支架，且支架牢固固定在挡风玻璃上。",
     "severity": 0
   },
   "Offroad_DriverMonitoringUncertain": {
-    "text": "Poor visibility detected for driver monitoring. Ensure the device has a clear view of the driver. This can be checked in the device settings. Extreme lighting conditions and/or unconventional mounting positions may also trigger this alert.",
+    "text": "驾驶员监测视野不佳。请确保设备能清晰看到驾驶员，可在设备设置中检查。极端光照条件或非常规安装位置也可能触发此提醒。",
     "severity": 0
   },
   "Offroad_ExcessiveActuation": {
-    "text": "Excessive %1 actuation detected on your last drive. Please contact support at https://comma.ai/support and share your device's Dongle ID for troubleshooting.",
+    "text": "上一次行驶中检测到 %1 调节过量。请联系技术支持 https://comma.ai/support，并提供设备 Dongle ID 进行故障排查。",
     "severity": 1,
     "_comment": "Set extra field to lateral or longitudinal."
   }
